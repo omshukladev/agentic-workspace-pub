@@ -1,0 +1,11 @@
+{
+  "name": "Omshukla",
+  "short_name": "Omshukla",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#090806",
+  "background_color": "#090806",
+  "display": "standalone"
+}

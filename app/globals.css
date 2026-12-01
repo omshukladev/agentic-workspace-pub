@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Bind Tailwind's font-sans to the Geist variable next/font actually injects */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Omshukla is dark-mode only, so :root and .dark share one palette — no light variant to maintain.
+   A warm near-black (hue 95) with one signal-yellow accent. Neutrals carry the surface so the
+   yellow stays rare enough to mean "action" instead of becoming the wallpaper. */
+:root,
+.dark {
+  --background: oklch(0.135 0.007 95);
+  --foreground: oklch(0.965 0.012 95);
+  --card: oklch(0.175 0.009 95);
+  --card-foreground: oklch(0.965 0.012 95);
+  --popover: oklch(0.19 0.01 95);
+  --popover-foreground: oklch(0.965 0.012 95);
+  /* Signal yellow — a lemon-gold tied to the topo/survey-map identity, not the generic AI blue. */
+  --primary: oklch(0.86 0.19 95);
+  --primary-foreground: oklch(0.15 0.02 95);
+  --secondary: oklch(0.235 0.01 95);
+  --secondary-foreground: oklch(0.965 0.012 95);
+  --muted: oklch(0.21 0.009 95);
+  --muted-foreground: oklch(0.70 0.016 95);
+  /* A dark olive surface for hover/selected rows, so the accent tint never reads as a second yellow. */
+  --accent: oklch(0.26 0.035 95);
+  --accent-foreground: oklch(0.95 0.055 98);
+  --destructive: oklch(0.68 0.20 27);
+  --success: oklch(0.78 0.16 152);
+  --success-foreground: oklch(0.15 0.02 152);
+  --warning: oklch(0.78 0.16 55);
+  --warning-foreground: oklch(0.15 0.02 55);
+  --info: oklch(0.78 0.12 235);
+  --info-foreground: oklch(0.15 0.02 235);
+  --border: oklch(0.88 0.04 95 / 12%);
+  --input: oklch(0.88 0.04 95 / 15%);
+  --ring: oklch(0.86 0.19 95);
+  --selection: oklch(0.86 0.19 95 / 28%);
+  --chart-1: oklch(0.86 0.19 95);
+  --chart-2: oklch(0.78 0.16 75);
+  --chart-3: oklch(0.66 0.12 115);
+  --chart-4: oklch(0.5 0.03 95);
+  --chart-5: oklch(0.35 0.02 95);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.15 0.008 95);
+  --sidebar-foreground: oklch(0.965 0.012 95);
+  --sidebar-primary: oklch(0.86 0.19 95);
+  --sidebar-primary-foreground: oklch(0.15 0.02 95);
+  --sidebar-accent: oklch(0.22 0.01 95);
+  --sidebar-accent-foreground: oklch(0.965 0.012 95);
+  --sidebar-border: oklch(0.88 0.04 95 / 12%);
+  --sidebar-ring: oklch(0.86 0.19 95);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground relative;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--foreground);
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  /* Doc headings belong to the document, so they keep the editor's own font. */
+  .bn-container :is(h1, h2, h3) {
+    font-family: inherit;
+  }
+}
+
+/* Topographic contours (public/textures/topo.svg): Omshukla's background identity, a nod to
+   mapping unknown territory. Opt-in per section, never over the doc or canvas editors.
+   The SVG is used as a mask over a color gradient, so lines glow amber at the center and cool to grey
+   at the edges; a second mask layer fades the whole map out softly. */
+@utility topo-bg {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 40% 50% at 50% 42%,
+        oklch(0.88 0.19 95),
+        oklch(0.86 0.19 95 / 0.55) 45%,
+        oklch(0.92 0.06 95 / 0.35) 75%);
+    mask-image:
+      url("/textures/topo.svg"),
+      radial-gradient(ellipse 75% 70% at 50% 45%, black 30%, transparent 85%);
+    mask-size: cover, 100% 100%;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-composite: intersect;
+    opacity: 0.55;
+  }
+}
+
+/* Registration marks: small amber corner ticks just outside an element, like the crop marks on a
+   printed map sheet. Put it on a wrapper, since an overflow-hidden element would clip them. */
+@utility survey-frame {
+  position: relative;
+
+  &::after {
+    --mark: oklch(0.86 0.19 95 / 0.75);
+    --size: 14px;
+    content: "";
+    position: absolute;
+    inset: -8px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--mark), var(--mark)) top left / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) top left / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) top right / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) top right / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) bottom left / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) bottom left / 1px var(--size),
+      linear-gradient(var(--mark), var(--mark)) bottom right / var(--size) 1px,
+      linear-gradient(var(--mark), var(--mark)) bottom right / 1px var(--size);
+    background-repeat: no-repeat;
+  }
+}
+
+/* Scroll-linked tilt: starts leaning back from the top, shifted up to close the gap the tilt
+   opens above it, and settles flat into its normal position over the first 500px of scroll. Pure CSS (scroll-driven animations); browsers without support, and anyone who
+   prefers reduced motion, just see it flat. */
+@keyframes scroll-tilt {
+  from {
+    transform: perspective(1400px) translateY(-70px) rotateX(22deg) scale(0.96);
+  }
+
+  to {
+    transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@utility scroll-tilt {
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: scroll-tilt linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 500px;
+    }
+  }
+}
+
+/* A citation deep link briefly rings the cited block, then fades back to normal. The editor
+   targets the block id with an injected rule, because it rebuilds the block node. */
+@keyframes knowledge-highlight {
+  0%,
+  25% {
+    background-color: oklch(0.86 0.19 95 / 18%);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* tldraw ships a blue selection/focus accent. Point its theme tokens at the app's yellow so the
+   canvas chrome matches the workspace. Double class beats tldraw.css regardless of import order. */
+.tl-theme__dark.tl-theme__dark {
+  --tl-color-primary: var(--primary);
+  --tl-color-selected: var(--primary);
+  --tl-color-selected-contrast: var(--primary-foreground);
+  --tl-color-selection-fill: oklch(0.86 0.19 95 / 16%);
+  --tl-color-selection-stroke: var(--primary);
+  --tl-color-focus: var(--primary);
+}
